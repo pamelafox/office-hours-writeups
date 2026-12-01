@@ -2,7 +2,7 @@
 name: generate-weekly-news-roundup
 description: >
   Generate a weekly news roundup webpage for Python+AI Office Hours.
-  Searches Gmail emails, WorkIQ chats, tweets, and GitHub activity from the past 7 days,
+  Searches Gmail emails, WorkIQ chats, tweets, and GitHub activity from the coverage window,
   categorizes news into Microsoft/GitHub vs Industry vs My Work, and produces
   a full-screen HTML webpage with color-coded columns for browser presentation.
 allowed-tools:
@@ -15,12 +15,21 @@ You are helping **Pamela Fox** prepare her weekly **Python + AI Office Hours**.
 Your job is to gather the past week's news, categorize it, and generate a
 self-contained HTML webpage summarizing everything.
 
-## Step 1 — Gather news from the past 7 days
+## Step 1 — Determine the coverage window and gather news
+
+- Default to the past 7 days.
+- Before searching, inspect the existing `office-hours/YYYY_MM_DD/` directories
+  to identify the most recent published roundup. If office hours has been on a
+  break and the previous roundup is more than 7 days old, expand the window to
+  start the day after that roundup. Include major conference or launch news from
+  the gap (for example, Microsoft Ignite), and state the expanded date range in
+  the page footer.
+- Use the chosen coverage window consistently for every source query below.
 
 Run all independent data-source groups in parallel:
 
 ### 1a. Gmail (recent emails)
-- Use the Gmail MCP server to find recent emails from the past 7 days.
+- Use the Gmail MCP server to find recent emails from the coverage window.
 - Run **all of the following searches** and read each matching thread in full
   (not just the snippet — use `gmail-get_thread` or equivalent to retrieve the
   complete body before extracting items):
@@ -114,7 +123,7 @@ window will typically only cover the most recent day or two.
 
 **If using `get_users_timeline`, you MUST paginate** using the `next_token`
 returned in each response, or make day-by-day calls with narrowing
-`end_time` values, until you've covered the full 7-day window.
+`end_time` values, until you've covered the entire coverage window.
 
 **Preferred approach:** Use a `from:pamelafox` Twitter search instead — this
 returns only Pamela's own tweets and is far less likely to need pagination.
@@ -122,13 +131,13 @@ returns only Pamela's own tweets and is far less likely to need pagination.
 #### Fetching steps
 
 - Fetch Pamela's own recent tweets (username: **pamelafox**, user ID: **10483202**)
-  for the past 7 days. Use `search_posts_all` with a `from:pamelafox` query and
+  for the coverage window. Use `search_posts_all` with a `from:pamelafox` query and
   `start_time` filtering, or `get_users_timeline` with `author_id` filtering
   (see above).
   **Paginate day-by-day or via next_token to cover all 7 days.**
 - Fetch Pamela's bookmarks with `get_users_bookmarks` (paginate when a
   `next_token` is returned). For each bookmarked post, verify `created_at` and
-  discard posts published before the 7-day window. Use `get_posts_by_ids` with
+  discard posts published before the coverage window. Use `get_posts_by_ids` with
   `tweet.fields: ["created_at"]` when dates are missing or need bulk verification.
 - **Liked posts cannot currently be retrieved through the connected X MCP.**
   The underlying X API has a user liked-posts endpoint, but the MCP tool set does
@@ -149,7 +158,7 @@ returns only Pamela's own tweets and is far less likely to need pagination.
 - Fetch the GitHub Changelog RSS feed at `https://github.blog/changelog/feed/`.
   This is the source of truth for GitHub product releases; do not search Gmail
   for GitHub release announcements.
-- Parse every feed item published during the past 7 days. Keep the title,
+- Parse every feed item published during the coverage window. Keep the title,
   publication date, categories, canonical `<link>`, and relevant details from
   `content:encoded`.
 - Prioritize releases relevant to Python/AI developers, including Copilot,
@@ -161,7 +170,7 @@ returns only Pamela's own tweets and is far less likely to need pagination.
 - Fetch the main GitHub Blog RSS feed at `https://github.blog/feed/`.
   This feed contains engineering deep dives, architecture posts, tutorials, and
   product stories that are not necessarily included in the Changelog feed.
-- Parse every feed item published during the past 7 days. Keep the title,
+- Parse every feed item published during the coverage window. Keep the title,
   publication date, author, categories, canonical `<link>`, description, and
   relevant details from `content:encoded`.
 - Prioritize posts about Copilot, agentic workflows, AI/ML, LLMs, developer
@@ -172,7 +181,7 @@ returns only Pamela's own tweets and is far less likely to need pagination.
 ### 1g. Microsoft Developer Changelog
 - Fetch the unified Microsoft Developer Changelog RSS feed at
   `https://developer.microsoft.com/api/changelog/rss`.
-- Parse every feed item published during the past 7 days. Prioritize updates
+- Parse every feed item published during the coverage window. Prioritize updates
   relevant to Python and AI developers, including Foundry, Azure AI, agents,
   developer tools, VS Code, databases, and open-source development environments.
 - Drop routine infrastructure, lifecycle, healthcare, and administrative notices
@@ -189,7 +198,7 @@ returns only Pamela's own tweets and is far less likely to need pagination.
 ### 1i. Microsoft Agent Framework releases
 - Fetch `https://github.com/microsoft/agent-framework/releases` or query the
   GitHub releases API for `microsoft/agent-framework`.
-- Review every release published during the past 7 days.
+- Review every release published during the coverage window.
 - Prioritize Python releases (`python-*` tags) and extract notable additions,
   breaking changes, production-readiness improvements, new integrations,
   orchestration or workflow capabilities, agent hosting features, and important
@@ -228,7 +237,16 @@ Sort every newsworthy item into exactly one of three buckets:
   unless the current week contains a material new announcement. Compare both
   the topic and canonical URL because headlines may differ between sources.
 - Aim for 5–8 items per column (max ~11 in Industry if it's a busy week).
+- Categorize by the primary subject, not only the publisher. For example, a
+  Microsoft-hosted announcement about a Pydantic AI integration can belong in
+  Industry when the open-source ecosystem update is the main story.
+- Order each column by audience importance rather than strict chronology.
+  Cluster closely related stories and place the session's priority themes first.
 - Each item should be one concise bullet (≤ 60 chars ideally) plus a URL.
+- In "What I've Been Up To," start titles with a concise activity type so the
+  list scans quickly. Use formats such as `Ignite breakout: ...`,
+  `Ignite lab: ...`, `Blog post: ...`, `New release: ...`, and
+  `Agent skill update: ...`.
 - **Every bullet MUST have a link.** Use `web_search` to find an authoritative
   URL (blog post, repo, docs page, announcement) for each item. Do not leave
   any bullet without a link unless no relevant URL exists after searching.
