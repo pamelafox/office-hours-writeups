@@ -33,7 +33,9 @@ Write `linkedin_news_post.md` using the format below.
 - Group links into 5–7 logical topics, such as Frontier labs, Microsoft Foundry, GitHub Copilot, Python packages, AI safety, and AI engineering practices. Choose groups that fit the week's news.
 - Put the biggest news first. Same-day model launches go at the top of their group.
 - Add important news links shared in chat, including the official announcement from the lab that made the launch.
-- Use full URLs. LinkedIn shortens them when posting.
+- Use full URLs. LinkedIn shortens them when posting. If Pamela pastes Outlook Safe Links (`safelinks.protection.outlook.com/?url=...`), decode them to the original URL.
+- Write headlines that name the concrete change, such as "GitHub Copilot app adds Azure DevOps, GHES, and browser use" rather than "GitHub Copilot app: Microsoft Ignite releases."
+- Keep the intro accurate for every link. If the coverage window includes a big event like Ignite plus other news, don't imply everything came from that event.
 - Use 🎥 for the recording line. 📹 can get corrupted in the file.
 
 ### 2. Wait for Pamela's edits
@@ -44,13 +46,13 @@ Pamela usually rewrites the intro and removes some links. Before building the im
 
 Copy [template.html](./template.html) to `office-hours/YYYY_MM_DD/office-hours-news-linkedin.html` and fill it in:
 
-- Replace `{{DATE_RANGE}}` with the roundup range, such as `Sept 15–22`. Keep the heading exactly `🐍 Python + AI Weekly News: <range>`, with no subheading, date badge, or footer.
-- Add one `<article>` per group, in the same order as the post, and give each group a different color class.
+- Replace `{{DATE_RANGE}}` with the roundup range, such as `Sept 15–22`. Keep the heading exactly `AI Engineering News: <range>`, with no emoji, subheading, date badge, or footer.
+- Add one `<article>` per group, in the same order as the post, and give each group a different color class. Don't add item counts to the group headers.
 - Include headlines only. Links cannot be clicked in an image.
 - Combine closely related items into one headline. For example, "Foundry agents gain routines" and "Foundry hosted agents add egress controls" become "Foundry agents gain routines and egress controls."
-- Update each group's `N items` count after combining items.
-- Keep every headline and column header to one line. Shorten long headlines, for example "Copilot runtime ported to Rust, using Copilot" instead of "GitHub ported the Copilot runtime to Rust, using Copilot."
+- Keep every headline and column header to one line. Shorten long headlines while keeping them specific, for example "Copilot runtime ported to Rust, using Copilot" instead of "GitHub ported the Copilot runtime to Rust, using Copilot." Avoid vague shortenings like "Copilot app reaches more repos"; name the features instead.
 - Six groups fit the 3×2 grid best. With a different number of groups, change `grid-template-columns` so rows stay balanced.
+- Aim for the same number of items in each group so boxes in a row fill evenly. If a group comes up short, offer Pamela a few candidates from the session (items discussed or shared in chat) to add to both the post and the image.
 
 ### 4. Screenshot and verify
 
@@ -62,7 +64,7 @@ uv run .agents/skills/generate-linkedin-news/screenshot.py \
 
 The script renders a 1600px-wide viewport at 2x, waits for the Sora web font to load, and crops the image to the page content. It exits with an error and lists any heading or headline that wraps. Shorten those items and re-run it until it passes.
 
-View the PNG to confirm that boxes in each row line up and the snake emoji renders as a black silhouette.
+View the PNG to confirm that boxes in each row line up.
 
 ## Post Format
 
@@ -133,9 +135,9 @@ Then run the same screenshot command as step 4. It also checks that event rows d
 
 ## Style Decisions
 
-The template encodes choices Pamela made after comparing many variants. Keep them unless she asks otherwise:
+The templates encode choices Pamela made after comparing many variants. Keep them unless she asks otherwise:
 
 - Heading: Sora 600 from Google Fonts at 4rem. She found the system fonts she compared too blocky.
-- Snake emoji rendered as a black silhouette.
+- Topic groups heading: `AI Engineering News: <range>` with no emoji, because the news is now more about AI than Python. The roundup columns template still uses the black-silhouette 🐍 and `Python + AI Weekly News`.
 - Light dotted background, white cards, and column headers filled with the group color.
-- Font sizes are close to the largest that fit on one line at 1600px: heading 4rem, column headers 1.9rem, headlines 1.15rem.
+- Font sizes are close to the largest that fit on one line at 1600px: heading 4rem, column headers 1.9rem, headlines 1.25rem in topic groups (1.15rem in roundup columns).

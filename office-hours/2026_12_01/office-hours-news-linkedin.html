@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Engineering News: Nov 11–Dec 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600&display=block" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #eef1f8;
+      background-image: radial-gradient(rgba(30, 40, 90, .08) 1px, transparent 1px);
+      background-size: 18px 18px;
+      font-family: "Avenir Next", "Segoe UI", -apple-system, sans-serif;
+    }
+    .page { max-width: 1800px; margin: auto; padding: 24px; }
+    header { padding: 4px 4px 8px; margin-bottom: 22px; }
+    h1 {
+      margin: 0;
+      font-family: Sora, "Avenir Next", sans-serif;
+      font-weight: 600;
+      font-size: 4rem;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: #16193a;
+    }
+    /* Renders the emoji as a solid black silhouette. */
+    .snake { background: #111; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+    .column {
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(22, 25, 58, .10);
+    }
+    .red { --column: #dc2626; }
+    .purple { --column: #6f2da8; }
+    .pink { --column: #b11f4b; }
+    .green { --column: #16a34a; }
+    .amber { --column: #b45309; }
+    .blue { --column: #0078d4; }
+    .teal { --column: #0f766e; }
+    .indigo { --column: #4338ca; }
+    .column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0;
+      padding: 16px;
+      background: var(--column);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.9rem;
+    }
+    .count { background: rgba(255, 255, 255, .22); padding: 3px 10px; border-radius: 999px; font-weight: 500; font-size: 1rem; }
+    .column-body { display: grid; gap: 10px; padding: 14px; }
+    .item { padding: 12px 14px; border: 1px solid #e6e8f0; border-radius: 12px; background: #fff; }
+    .item-title { margin: 0; font-weight: 500; font-size: 1.25rem; line-height: 1.35; color: #1d2040; }
+    .item-title::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 10px;
+      border-radius: 50%;
+      background: var(--column);
+      vertical-align: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>AI Engineering News: Nov 11–Dec 1</h1>
+    </header>
+    <section class="grid" aria-label="Weekly news">
+      <article class="column red" aria-labelledby="group-1-title">
+        <h2 class="column-header" id="group-1-title">🔍 Foundry IQ</h2>
+        <div class="column-body">
+          <div class="item"><p class="item-title">Retriever 1 brings sub-second agentic retrieval</p></div>
+          <div class="item"><p class="item-title">Knowledge graphs boost recall, fewer tokens</p></div>
+          <div class="item"><p class="item-title">SharePoint (indexed) knowledge source is GA</p></div>
+        </div>
+      </article>
+      <article class="column blue" aria-labelledby="group-2-title">
+        <h2 class="column-header" id="group-2-title">☁️ Foundry and agents</h2>
+        <div class="column-body">
+          <div class="item"><p class="item-title">What's new in Microsoft Foundry at Ignite</p></div>
+          <div class="item"><p class="item-title">Agent 365 governs the agent workforce</p></div>
+          <div class="item"><p class="item-title">Web IQ adds Auto mode and new verticals</p></div>
+        </div>
+      </article>
+      <article class="column purple" aria-labelledby="group-3-title">
+        <h2 class="column-header" id="group-3-title">🧠 Models</h2>
+        <div class="column-body">
+          <div class="item"><p class="item-title">MAI Code 2 and MAI Code 2 Flash</p></div>
+          <div class="item"><p class="item-title">Microsoft-Decision-1.1 reaches GA</p></div>
+          <div class="item"><p class="item-title">Claude tackles 47-year-old math problem</p></div>
+        </div>
+      </article>
+      <article class="column green" aria-labelledby="group-4-title">
+        <h2 class="column-header" id="group-4-title">🤖 GitHub Copilot</h2>
+        <div class="column-body">
+          <div class="item"><p class="item-title">Microsoft Copilot SDK 2.0 opens the harness</p></div>
+          <div class="item"><p class="item-title">Copilot app adds browser use, Azure DevOps</p></div>
+          <div class="item"><p class="item-title">github/evals tests Copilot skills and agents</p></div>
+        </div>
+      </article>
+      <article class="column amber" aria-labelledby="group-5-title">
+        <h2 class="column-header" id="group-5-title">🔌 MCP</h2>
+        <div class="column-body">
+          <div class="item"><p class="item-title">Claude brings Skills and Tasks to MCP</p></div>
+          <div class="item"><p class="item-title">Google launches Workspace MCP servers</p></div>
+          <div class="item"><p class="item-title">Microsoft Entra adds CIMD support</p></div>
+        </div>
+      </article>
+      <article class="column teal" aria-labelledby="group-6-title">
+        <h2 class="column-header" id="group-6-title">🐍 Python and engineering</h2>
+        <div class="column-body">
+          <div class="item"><p class="item-title">Azure Durable Task for Pydantic AI agents</p></div>
+          <div class="item"><p class="item-title">Anthropic's Python-to-Rust API rewrite</p></div>
+          <div class="item"><p class="item-title">New book: Evals for AI Engineers</p></div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

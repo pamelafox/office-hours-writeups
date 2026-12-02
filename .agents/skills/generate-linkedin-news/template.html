@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Python + AI Weekly News: {{DATE_RANGE}}</title>
+  <title>AI Engineering News: {{DATE_RANGE}}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600&display=block" rel="stylesheet">
@@ -28,8 +28,6 @@
       letter-spacing: -0.015em;
       color: #16193a;
     }
-    /* Renders the emoji as a solid black silhouette. */
-    .snake { background: #111; -webkit-background-clip: text; background-clip: text; color: transparent; }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
     .column {
       min-width: 0;
@@ -58,10 +56,9 @@
       font-weight: 600;
       font-size: 1.9rem;
     }
-    .count { background: rgba(255, 255, 255, .22); padding: 3px 10px; border-radius: 999px; font-weight: 500; font-size: 1rem; }
     .column-body { display: grid; gap: 10px; padding: 14px; }
     .item { padding: 12px 14px; border: 1px solid #e6e8f0; border-radius: 12px; background: #fff; }
-    .item-title { margin: 0; font-weight: 500; font-size: 1.15rem; line-height: 1.35; color: #1d2040; }
+    .item-title { margin: 0; font-weight: 500; font-size: 1.25rem; line-height: 1.35; color: #1d2040; }
     .item-title::before {
       content: "";
       display: inline-block;
@@ -77,12 +74,12 @@
 <body>
   <main class="page">
     <header>
-      <h1><span class="snake">🐍</span> Python + AI Weekly News: {{DATE_RANGE}}</h1>
+      <h1>AI Engineering News: {{DATE_RANGE}}</h1>
     </header>
     <section class="grid" aria-label="Weekly news">
       <!-- Repeat one article per topic group. Pick a color class: red, purple, pink, green, amber, blue, teal, indigo. -->
       <article class="column red" aria-labelledby="group-1-title">
-        <h2 class="column-header" id="group-1-title">{{EMOJI}} {{GROUP_NAME}} <span class="count">{{N}} items</span></h2>
+        <h2 class="column-header" id="group-1-title">{{EMOJI}} {{GROUP_NAME}}</h2>
         <div class="column-body">
           <div class="item"><p class="item-title">{{HEADLINE}}</p></div>
         </div>
