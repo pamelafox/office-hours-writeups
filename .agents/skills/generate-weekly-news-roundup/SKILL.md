@@ -36,6 +36,7 @@ Run all independent data-source groups in parallel:
 
   | Search query | Why |
   |---|---|
+  | `label:officehours after:YYYY/MM/DD` | Emails Pamela manually flagged for roundup review |
   | `from:noreply@email.openai.com after:YYYY/MM/DD` | OpenAI product updates (Codex, ChatGPT, API changes) |
   | `(from:"Pragmatic Engineer" OR from:pragmaticengineer@substack.com) after:YYYY/MM/DD` | The Pulse + deep-dives on AI/dev trends |
   | `from:"Global AI Community" after:YYYY/MM/DD` | Global AI Weekly newsletter |
@@ -45,6 +46,7 @@ Run all independent data-source groups in parallel:
   | `from:newsletters-noreply@linkedin.com subject:"Main Branch" after:YYYY/MM/DD` | Andrea Griffiths' GitHub and developer-tools newsletter |
   | `(AI OR Python OR OpenAI OR "Azure OpenAI" OR LLM OR GPT OR Copilot OR MCP OR Foundry OR GitHub OR "GitHub Actions" OR "VS Code" OR agent OR agents) after:YYYY/MM/DD` | Catch-all for other relevant newsletters |
 
+- Review labeled threads even if they don't match any sender or keyword search.
 - For **every** matching email: fetch the full thread body, not just the subject/snippet.
   Extract all announcements, releases, migration notices, and noteworthy items.
 - **Global AI Weekly special handling:** This newsletter is HTML-only (the
@@ -343,6 +345,7 @@ After generating the webpage, output two markdown tables in your response:
 
 | Source | Status | Notes |
 |--------|--------|-------|
+| Gmail — `officehours` label | ✅ Success | 2 flagged threads reviewed |
 | Gmail — Global AI Weekly | ✅ Success | Fetched via webview URL |
 | Gmail — OpenAI updates | ✅ Success | 2 threads found |
 | Gmail — Pragmatic Engineer | ⚠️ No results | No matching emails this week |
